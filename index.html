@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"> <!-- // Character encoding -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- // Responsive design -->
+<title>Portfolio</title>
+
+<!-- // --- Google Fonts --- -->
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- // --- Font Awesome for Icons --- -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    /* // --- Global Styles --- */
+    body {
+        font-family: 'Lato', sans-serif; /* // Default font */
+        background-image: url('common bg.jpg'); /* // Background image */
+        background-size: cover; /* // Cover full screen */
+        background-position: center; /* // Center image */
+        background-repeat: no-repeat; /* // No repeat */
+        background-attachment: fixed; /* // Fixed while scrolling */
+        margin: 0;
+        padding: 0;
+        color: #fff;
+        animation: fadeInBody 1s ease-in-out; /* // Fade-in animation */
+        position: relative;
+        z-index: 0;
+    }
+
+    /* // --- Dark Overlay on Background --- */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5); /* // Black transparent overlay */
+        z-index: -1;
+    }
+
+    @keyframes fadeInBody {
+        from { opacity: 0; } /* // Start invisible */
+        to { opacity: 1; }   /* // End visible */
+    }
+
+    /* // --- Navigation Bar --- */
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 100px;
+        padding: 20px 0;
+        font-weight: bold;
+        font-family: 'Montserrat', sans-serif;
+        position: sticky; /* // Sticks to top */
+        top: -80px; /* // Hidden initially */
+        background: rgba(0,0,0,0.6); /* // Semi-transparent background */
+        backdrop-filter: blur(6px); /* // Blur effect */
+        z-index: 1000;
+        transition: top 0.5s ease; /* // Slide effect */
+    }
+
+    nav.show {
+        top: 0; /* // Slide into view */
+    }
+
+    nav a {
+        text-decoration: none;
+        color: white;
+        position: relative;
+        transition: color 0.3s ease; /* // Smooth hover */
+    }
+
+    nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 0%;
+        height: 2px;
+        background: #FFDAB9; /* // Peach underline */
+        transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+        width: 100%; /* // Animate underline */
+    }
+
+    nav a:hover {
+        color: #FFDAB9; /* // Hover text color */
+    }
+
+    /* // --- Section Base Styles --- */
+    section {
+        padding: 40px 0;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    section h2 {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        margin-top: 50px;   /* ✅ pushes it down */
+        margin-bottom: 20px;
+        font-family: 'Montserrat', sans-serif;
+        color: #FFDAB9;
+    }
+
+    /* // --- Home Section --- */
+    #home {
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    #home-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 40px;
+        gap: 80px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+        animation: fadeUp 1s ease forwards; /* // Slide up effect */
+    }
+
+    @keyframes fadeUp {
+        from { transform: translateY(50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* // --- Profile Picture --- */
+    .profile-pic {
+        width: 220px;
+        height: 260px;
+        border-radius: 20px; /* // Rounded corners */
+        background-image: url('JANANI PHOTO.jpg'); /* // Profile picture */
+        background-size: cover;
+        background-position: center;
+        background-color: #ddd;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+        .profile-pic {
+            width: 160px;
+            height: 190px;
+        }
+    }
+
+    /* // --- Home Text --- */
+    .home-text {
+        max-width: 500px;
+        text-align: left;
+    }
+
+    .home-text h1 {
+        color: #0b090a; /* // Dark text color */
+    }
+
+    .home-text .description {
+        font-size: 0.95rem;
+        line-height: 2.0;
+        text-align: justify;
+    }
+
+    /* // --- Home Buttons --- */
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        gap: 100px;
+    }
+
+    .btn {
+        background-color: #f0efeb;
+        color: #000000;
+        border: none;
+        padding: 12px 35px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn:hover {
+        transform: scale(1.05); /* // Slight zoom */
+        background-color: #ddbea9; /* // Hover color */
+    }
+
+    /* // --- About Section --- */
+    .about-box {
+        background-color: #bcb3ac;
+        color: #000;
+        padding: 40px;
+        border-radius: 15px;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .about-box p {
+        text-align: justify;
+        text-justify: inter-word;
+        line-height: 2.5;
+    }
+
+    /* // --- Tools & Skills Section --- */
+    .tools-skills {
+        display: flex;
+        justify-content: center;
+        gap: 150px;
+        text-align: center;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+    ul {
+        list-style: none; /* // Remove bullets */
+        padding: 0;
+    }
+
+    /* Different line-heights */
+.tools-list {
+    line-height: 3.1; /* tighter for Tools */
+}
+
+.skills-list {
+    line-height: 2.5; /* more relaxed for Skills */
+}
+
+    .tools-list li, .skills-list li {
+        transition: transform 0.2s ease;
+    }
+
+    .tools-list li:hover, .skills-list li:hover {
+        transform: translateX(5px); /* // Slide on hover */
+    }
+
+    .tools-list li i, .skills-list li i {
+        margin-right: 8px;
+        color: #FFDAB9;
+        width: 20px;
+        text-align: center;
+    }
+    /* --- Skill Set Styling --- */
+.skill-set {
+    text-align: center; /* Center the heading button */
+}
+
+.skill-set .btn {
+    display: inline-block;
+}
+
+.skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns */
+    gap: 10px 30px; /* spacing between items */
+    text-align: center; /* Align list text left */
+}
+
+    /* // --- Projects Section --- */
+    .two-column {
+        display: flex;
+        justify-content: center;
+        gap: 150px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+
+    .project-card {
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .project-card h3 {
+        font-family: 'Montserrat', sans-serif;
+        color: #FFDAB9;
+    }
+
+    .project-img {
+        width: 250px;
+        height: 180px;
+        background-color: rgba(232, 232, 232, 0.9);
+        border-radius: 10px;
+        margin: auto;
+        margin-bottom: 15px;
+        transition: transform 0.4s ease;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .project-card:hover .project-img {
+        transform: scale(1.05); /* // Zoom hover */
+    }
+
+   
+/* // --- Certifications Section --- */
+.certifications {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.cert-card {
+    background-color: rgba(232, 232, 232, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: black;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+}
+
+.cert-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Hide links initially */
+.cert-card a {
+    display: none;
+    margin-top: 10px;
+    color: #825f45;
+    font-weight: normal;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Show link on hover */
+.cert-card:hover a {
+    display: inline-block;
+}
+
+/* Add right arrow effect */
+.cert-card a::after {
+    content: " →";
+    transition: margin-left 0.3s ease;
+}
+
+.cert-card a:hover::after {
+    margin-left: 5px;
+}
+
+    /* // --- Contact Section --- */
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 30px;
+    }
+
+    .social-icons a {
+        font-size: 1.5rem;
+        color: white;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+        transform: scale(1.2);
+        color: #FFDAB9;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    label {
+        display: none; /* // Hidden but accessible */
+    }
+
+    input, textarea {
+        width: 350px;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        font-family: 'Lato', sans-serif;
+    }
+
+    textarea {
+        height: 100px;
+        resize: none; /* // Disable resize */
+    }
+
+    .submit-btn {
+        background-color: rgba(232, 232, 232, 0.9);
+        padding: 10px 30px;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .submit-btn:hover {
+        background-color: rgba(208, 179, 179, 0.9);
+        transform: translateY(-3px); /* // Lift hover */
+    }
+
+    /* // --- Responsive Styles --- */
+    @media (max-width: 768px) {
+        nav {
+            gap: 20px;
+            font-size: 14px;
+        }
+        .tools-skills {
+            gap: 50px;
+        }
+        .two-column {
+            gap: 50px;
+        }
+        .certifications {
+            grid-template-columns: 1fr; /* // One column */
+        }
+        .btn-row {
+            flex-direction: column;
+            gap: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- // --- NAVIGATION --- -->
+<nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#tools">Tools & Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact Me</a>
+</nav>
+
+<!-- // --- HOME SECTION --- -->
+<section id="home">
+    <div id="home-content">
+        <div class="profile-pic" role="img" aria-label="Janani S - Data Analyst"></div>
+        <div class="home-text">
+            <h1>JANANI S</h1>
+            <p class="description">
+                I’m Janani S, a data analyst dedicated to transforming complex datasets into meaningful insights. 
+                With expertise in data visualization, statistical analysis, and data-driven strategy, 
+                I strive to uncover trends that drive impactful decisions. 
+                Explore my projects to see how I turn raw data into compelling stories, 
+                and feel free to connect with me for collaborations or inquiries.
+            </p>
+        </div>
+    </div>
+    <div class="btn-row">
+        <a href="JANANI S RESUME.pdf" target="_blank"><button class="btn">View Resume</button></a>
+        <a href="portfolio.pdf" target="_blank"><button class="btn">View Portfolio</button></a>
+    </div>
+</section>
+
+<!-- // --- ABOUT SECTION --- -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about-box">
+        <p>
+            I am a final-year Computer Science and Engineering student at SIMATS School of Engineering 
+            with a growing passion for turning data into actionable insights. 
+            My expertise lies in Python, SQL, Power BI, and Tableau, and I thrive on uncovering patterns, 
+            recognizing trends, and communicating stories hidden within data. 
+            I enjoy working on innovative projects—ranging from environmental monitoring to biometric data analysis—
+            where I apply machine learning algorithms to solve real-world challenges. 
+            With certifications from Deloitte and Tata virtual internships, I bring both technical know-how and 
+            problem-solving skills to every task. I am detail-oriented, adaptable, and eager to contribute 
+            to meaningful, data-driven projects in a collaborative environment.
+        </p>
+    </div>
+</section>
+
+<!-- // --- TOOLS & SKILLS SECTION --- -->
+<section id="tools">
+    <h2>Tools & Skills</h2>
+    <div class="tools-skills">
+        <div>
+            <button class="btn"><i class="fas fa-wrench"></i> My Tool Set</button>
+            <ul class="tools-list">
+                <li><i class="fas fa-file-excel"></i> Excel</li>
+                <li><i class="fas fa-database"></i> SQL</li>
+                <li><i class="fab fa-python"></i> Python</li>
+                <li><i class="fas fa-chart-line"></i> Power BI</li>
+                <li><i class="fas fa-chart-pie"></i> Tableau</li>
+                <li><i class="fas fa-server"></i> MySQL Workbench</li>
+                <li><i class="fab fa-github"></i> Git / GitHub</li>
+            </ul>
+        </div>
+        <div class="skill-set">
+            <button class="btn"><i class="fas fa-lightbulb"></i> My Skill Set</button>
+            <ul class="skills-list">
+                <li><i class="fas fa-table"></i> Data Analysis & Manipulation</li>
+                <li><i class="fas fa-chart-bar"></i> Statistical Analysis</li>
+                <li><i class="fas fa-database"></i> Database Management</li>
+                <li><i class="fas fa-exchange-alt"></i> ETL Processes</li>
+                <li><i class="fas fa-search"></i> Trend & Pattern Identification</li>
+                <li><i class="fas fa-bullseye"></i> Forecasting & Predictive Analysis</li>
+                <li><i class="fas fa-comments"></i> Strong Communication Skills</li>
+                <li><i class="fas fa-chart-area"></i> Data Visualization</li>
+                <li><i class="fas fa-random"></i> Data Wrangling</li>
+                <li><i class="fas fa-robot"></i> Machine Learning Basics</li>
+                <li><i class="fas fa-book-open"></i> Data Storytelling</li>
+                <li><i class="fas fa-users"></i> Collaboration & Teamwork</li>
+                <li><i class="fas fa-clock"></i> Time Management</li>
+                <li><i class="fas fa-sync-alt"></i> Adaptability</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<!-- // --- PROJECTS SECTION --- -->
+<section id="projects">
+    <h2>My Projects</h2>
+    <div class="two-column">
+        <div class="project-card">
+            <h3>Sales Forecasting Dashboard</h3>
+            <div class="project-img" style="background-image:url('project1.jpg');"></div>
+            <p>Built an interactive dashboard in Power BI for sales forecasting and KPI tracking.</p>
+            <a href="https://github.com/project-link" target="_blank" class="btn">View Project</a>
+        </div>
+        <div class="project-card">
+            <h3>Customer Segmentation</h3>
+            <div class="project-img" style="background-image:url('project2.jpg');"></div>
+            <p>Applied clustering techniques in Python to identify customer segments for marketing strategy.</p>
+            <a href="https://github.com/project-link" target="_blank" class="btn">View Project</a>
+        </div>
+    </div>
+</section>
+
+<!-- // --- CERTIFICATIONS SECTION --- -->
+
+<section id="certifications">
+    <h2>Certifications</h2>
+    <div class="certifications">
+        <div class="cert-card">
+    <img src="deloitte.svg" alt="Deloitte Logo" class="cert-icon">
+    <p>Deloitte Data Analytics Virtual Internship</p>
+    <a href="Data Analytics.pdf" target="_blank" class="cert-link">View Certificate</a>
+</div>
+
+        <div class="cert-card">
+            <img src="tata.svg" alt="Tata" style="width:50px; display:block; margin:auto;">
+            <p>GenAI Powered Data Analytics Job Simulation</p>
+            <a href="GenAI Powered Data Analytics.pdf" target="_blank"class="cert-link">View Certificate</a>
+        </div>
+        <div class="cert-card">
+            <img src="google.svg" alt="Tata" style="width:50px; display:block; margin:auto;">
+            <p>Google Data Analytics Professional Certificate</p>
+            <a href="certificate3.pdf" target="_blank"class="cert-link">View Certificate</a>
+        </div>
+        <div class="cert-card">
+            <img src="tata.svg" alt="Tata" style="width:50px; display:block; margin:auto;">
+            <p>Cybersecurity Analyst Job Simulation</p>
+            <a href="Cybersecurity Analyst.pdf" target="_blank"class="cert-link">View Certificate</a>
+        </div>
+    </div>
+</section>
+
+<!-- // --- CONTACT SECTION --- -->
+<section id="contact">
+    <h2>Contact Me</h2>
+    <div class="social-icons">
+        <a href="https://www.linkedin.com/in/janani-s-53543428b" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/janani23-3" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/your-username" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+    <div class="contact-form">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your Name">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Your Email address">
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Enter your message"></textarea>
+
+        <button class="submit-btn">SUBMIT</button>
+    </div>
+</section>
+
+<script>
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add("show"); // // Slide down navbar when scrolled
+        } else {
+            navbar.classList.remove("show"); // // Hide navbar again when at top
+        }
+    });
+</script>
